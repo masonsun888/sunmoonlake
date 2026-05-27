@@ -1,0 +1,1108 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>日月潭兩天一夜 · 睿希生日小旅行</title>
+<style>
+  /* 雲品配色 */
+  :root {
+    --lake-deep: #2d4a4a;       /* 深湖綠 */
+    --lake-mid: #4a6b6b;         /* 中湖綠 */
+    --lake-soft: #7a9999;        /* 薄霧綠 */
+    --wood-dark: #6b5544;        /* 深木棕 */
+    --wood-mid: #9b8466;         /* 暖木 */
+    --champagne: #c4a777;        /* 香檳金 */
+    --cream: #f5f0e6;            /* 米白 */
+    --paper: #fbf8f1;            /* 紙白 */
+    --ink: #2d2620;              /* 墨黑 */
+    --ink-soft: #5a4d40;         /* 淺墨 */
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "PingFang TC", "Noto Sans TC", sans-serif;
+    background: var(--cream);
+    color: var(--ink);
+    max-width: 400px;
+    margin: 0 auto;
+    padding-bottom: 80px;
+    line-height: 1.5;
+    font-size: 14px;
+  }
+
+  /* Cover - 封面照片 */
+  .cover {
+    position: relative;
+    width: 100%;
+    height: 360px;
+    overflow: hidden;
+  }
+  .cover img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 30%;
+  }
+  .cover-overlay {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: linear-gradient(180deg, transparent 0%, rgba(45,74,74,0.85) 70%, rgba(45,74,74,0.95) 100%);
+    color: white;
+    padding: 80px 20px 20px;
+  }
+  .cover-overlay h1 {
+    font-size: 22px;
+    font-weight: 700;
+    margin-bottom: 4px;
+    text-shadow: 0 2px 8px rgba(0,0,0,0.3);
+  }
+  .cover-overlay .sub {
+    font-size: 13px;
+    opacity: 0.95;
+    margin-bottom: 10px;
+  }
+  .cover-overlay .heart {
+    display: inline-block;
+    background: rgba(255,255,255,0.18);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    padding: 6px 12px;
+    border-radius: 14px;
+    font-size: 12px;
+    border: 1px solid rgba(255,255,255,0.25);
+  }
+
+  /* 倒數計時 */
+  .countdown-bar {
+    background: var(--lake-deep);
+    color: var(--champagne);
+    padding: 10px 16px;
+    text-align: center;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+  }
+
+  /* Tabs */
+  .tabs {
+    background: white;
+    border-bottom: 1px solid #e5dccc;
+    display: flex;
+    overflow-x: auto;
+    position: sticky;
+    top: 0;
+    z-index: 99;
+    -webkit-overflow-scrolling: touch;
+    box-shadow: 0 2px 8px rgba(45, 74, 74, 0.06);
+  }
+  .tabs::-webkit-scrollbar { display: none; }
+  .tab {
+    flex: 0 0 auto;
+    padding: 14px 18px;
+    font-size: 13px;
+    color: var(--ink-soft);
+    border-bottom: 2px solid transparent;
+    cursor: pointer;
+    white-space: nowrap;
+    font-weight: 500;
+  }
+  .tab.active {
+    color: var(--lake-deep);
+    border-bottom-color: var(--champagne);
+    font-weight: 700;
+  }
+
+  /* Content */
+  .content { padding: 14px; }
+  .panel { display: none; }
+  .panel.active { display: block; }
+
+  /* Day divider */
+  .day-divider {
+    display: flex;
+    align-items: center;
+    margin: 20px 0 16px;
+    gap: 12px;
+  }
+  .day-divider:first-child { margin-top: 4px; }
+  .day-divider .day-line {
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--champagne), transparent);
+  }
+  .day-divider .day-label {
+    background: var(--lake-deep);
+    color: var(--champagne);
+    padding: 6px 16px;
+    border-radius: 20px;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    box-shadow: 0 2px 8px rgba(45, 74, 74, 0.15);
+  }
+
+  /* Timeline cards */
+  .card {
+    background: white;
+    border-radius: 14px;
+    padding: 14px;
+    margin-bottom: 12px;
+    box-shadow: 0 2px 10px rgba(45, 74, 74, 0.05);
+    border: 1px solid rgba(196, 167, 119, 0.15);
+    position: relative;
+  }
+  .card.highlight {
+    border: 1.5px solid var(--champagne);
+    background: linear-gradient(135deg, var(--paper), white);
+    box-shadow: 0 3px 14px rgba(196, 167, 119, 0.18);
+  }
+  .card-time {
+    display: inline-block;
+    background: var(--lake-mid);
+    color: white;
+    padding: 4px 12px;
+    border-radius: 12px;
+    font-size: 12px;
+    font-weight: 700;
+    margin-bottom: 8px;
+    letter-spacing: 0.5px;
+  }
+  .card-time.highlight {
+    background: var(--champagne);
+    color: var(--wood-dark);
+  }
+  .card-title {
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--lake-deep);
+    margin-bottom: 6px;
+  }
+  .card-desc {
+    font-size: 13px;
+    color: var(--ink-soft);
+    margin-bottom: 8px;
+  }
+
+  /* Info rows */
+  .info-row {
+    display: flex;
+    align-items: flex-start;
+    padding: 7px 0;
+    font-size: 13px;
+    border-top: 1px dashed #e5dccc;
+  }
+  .info-row:first-of-type { border-top: none; }
+  .info-row .label {
+    flex: 0 0 60px;
+    color: var(--lake-soft);
+    font-weight: 600;
+    font-size: 12px;
+  }
+  .info-row .value {
+    flex: 1;
+    color: var(--ink);
+  }
+
+  /* Buttons */
+  .btn-row { display: flex; gap: 6px; margin-top: 10px; flex-wrap: wrap; }
+  .btn {
+    flex: 1;
+    min-width: 80px;
+    padding: 9px 10px;
+    border-radius: 10px;
+    font-size: 12px;
+    font-weight: 600;
+    text-decoration: none;
+    text-align: center;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    color: white;
+    border: none;
+    cursor: pointer;
+    letter-spacing: 0.3px;
+  }
+  .btn-map { background: var(--lake-mid); }
+  .btn-phone { background: var(--wood-mid); }
+  .btn-book { background: var(--champagne); color: var(--wood-dark); }
+  .btn:active { opacity: 0.8; transform: scale(0.98); }
+
+  /* Tag */
+  .tag {
+    display: inline-block;
+    padding: 3px 9px;
+    border-radius: 10px;
+    font-size: 11px;
+    color: white;
+    margin-right: 4px;
+    margin-bottom: 4px;
+    font-weight: 500;
+  }
+  .tag-move { background: var(--lake-soft); }
+  .tag-play { background: var(--lake-deep); }
+  .tag-eat { background: var(--wood-mid); }
+  .tag-buy { background: var(--wood-dark); }
+  .tag-hot { background: var(--champagne); color: var(--wood-dark); }
+  .tag-birthday { background: #c47777; }
+  .tag-stay { background: var(--lake-mid); }
+
+  /* Warn box */
+  .warn {
+    background: #fdf5e6;
+    border-left: 3px solid var(--champagne);
+    border-radius: 0 8px 8px 0;
+    padding: 8px 12px;
+    margin-top: 10px;
+    font-size: 12px;
+    color: var(--wood-dark);
+    line-height: 1.5;
+  }
+  .warn::before { content: "⚠️ "; margin-right: 2px; }
+
+  /* Tip box */
+  .tip {
+    background: #ecf2ef;
+    border-left: 3px solid var(--lake-soft);
+    padding: 8px 12px;
+    margin-top: 8px;
+    font-size: 12px;
+    color: var(--lake-deep);
+    border-radius: 0 8px 8px 0;
+    line-height: 1.5;
+  }
+  .tip::before { content: "💡 "; margin-right: 2px; }
+
+  /* Checklist */
+  .check-item {
+    background: white;
+    padding: 12px 14px;
+    border-radius: 10px;
+    margin-bottom: 8px;
+    box-shadow: 0 1px 6px rgba(45,74,74,0.04);
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    cursor: pointer;
+    transition: all 0.2s;
+    border: 1px solid rgba(196, 167, 119, 0.1);
+  }
+  .check-item.done {
+    background: #ecf2ef;
+    opacity: 0.65;
+  }
+  .check-item.done .check-text strong { text-decoration: line-through; }
+  .check-box {
+    width: 22px;
+    height: 22px;
+    border: 2px solid var(--lake-soft);
+    border-radius: 6px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+    color: transparent;
+    background: white;
+    margin-top: 1px;
+  }
+  .check-item.done .check-box {
+    background: var(--lake-mid);
+    border-color: var(--lake-mid);
+    color: white;
+  }
+  .check-text {
+    flex: 1;
+    font-size: 13px;
+    line-height: 1.4;
+  }
+  .check-priority {
+    display: inline-block;
+    font-size: 10px;
+    padding: 2px 7px;
+    border-radius: 8px;
+    color: white;
+    margin-left: 4px;
+    font-weight: 600;
+  }
+  .pri-high { background: #c47777; }
+  .pri-mid { background: var(--champagne); color: var(--wood-dark); }
+  .pri-low { background: var(--lake-soft); }
+
+  /* Phone item */
+  .phone-item {
+    background: white;
+    padding: 12px 14px;
+    border-radius: 10px;
+    margin-bottom: 8px;
+    box-shadow: 0 1px 6px rgba(45,74,74,0.04);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border: 1px solid rgba(196, 167, 119, 0.1);
+  }
+  .phone-item .left { flex: 1; }
+  .phone-item .name {
+    font-weight: 700;
+    font-size: 14px;
+    margin-bottom: 2px;
+    color: var(--lake-deep);
+  }
+  .phone-item .role {
+    font-size: 11px;
+    color: var(--ink-soft);
+  }
+  .phone-item .phone-btn {
+    background: var(--wood-mid);
+    color: white;
+    padding: 8px 14px;
+    border-radius: 20px;
+    text-decoration: none;
+    font-size: 12px;
+    font-weight: 600;
+  }
+
+  /* Section title */
+  .section-title {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--lake-deep);
+    margin: 16px 0 10px;
+    padding-left: 8px;
+    border-left: 3px solid var(--champagne);
+    letter-spacing: 0.5px;
+  }
+  .section-title:first-child { margin-top: 4px; }
+
+  /* Driver group */
+  .group-tag {
+    display: inline-block;
+    padding: 2px 9px;
+    border-radius: 10px;
+    font-size: 11px;
+    font-weight: 700;
+    margin-bottom: 6px;
+  }
+  .group-1 { background: #f4ecd9; color: var(--wood-dark); }
+  .group-2 { background: #d8e3df; color: var(--lake-deep); }
+
+  /* 餐廳卡內小區塊 */
+  .restaurant-block {
+    background: var(--paper);
+    padding: 10px 12px;
+    border-radius: 8px;
+    margin-top: 8px;
+    border: 1px solid rgba(196, 167, 119, 0.18);
+  }
+  .restaurant-block .r-name {
+    font-weight: 700;
+    color: var(--lake-deep);
+    margin-bottom: 4px;
+    font-size: 13px;
+  }
+  .restaurant-block .r-meta {
+    font-size: 11px;
+    color: var(--ink-soft);
+    margin-bottom: 2px;
+  }
+  .restaurant-block .r-addr {
+    font-size: 11px;
+    color: var(--lake-soft);
+    margin-top: 3px;
+  }
+</style>
+</head>
+<body>
+
+<!-- 標題區 -->
+<header class="hero">
+  <div class="hero-deco-top"></div>
+  <h1>🌿 日月潭兩天一夜</h1>
+  <div class="hero-sub">睿希生日小旅行 · 雲品溫泉酒店</div>
+  <div class="hero-date">5/31 (日) — 6/1 (一)</div>
+  <div class="hero-deco-bottom"></div>
+</header>
+
+<div class="countdown-bar" id="countdown">計算中...</div>
+
+<nav class="tabs">
+  <div class="tab active" data-tab="trip">📅 行程</div>
+  <div class="tab" data-tab="phone">📞 電話</div>
+  <div class="tab" data-tab="book">✅ 必訂</div>
+  <div class="tab" data-tab="tips">💡 提醒</div>
+</nav>
+
+<div class="content">
+
+<!-- =============== 行程（合併一頁） =============== -->
+<div class="panel active" id="trip">
+
+  <!-- ====== Day 1 ====== -->
+  <div class="day-divider">
+    <div class="day-line"></div>
+    <div class="day-label">DAY 1 · 5/31 日</div>
+    <div class="day-line"></div>
+  </div>
+
+  <!-- 08:00 出發 -->
+  <div class="card">
+    <span class="card-time">08:00</span>
+    <span class="tag tag-move">出發</span>
+    <div class="card-title">🚗 高雄大寮出發</div>
+    <div class="card-desc">國道3號北上，約 2.5 小時車程</div>
+    <div class="info-row">
+      <span class="label">路線</span>
+      <span class="value">國3 → 國6 → 草屯交流道</span>
+    </div>
+    <div class="info-row">
+      <span class="label">距離</span>
+      <span class="value">約 240 公里</span>
+    </div>
+    <div class="tip">出發前先加滿油，國6路段加油站少</div>
+  </div>
+
+  <!-- 10:30 九九峰 -->
+  <div class="card highlight">
+    <span class="card-time highlight">10:30</span>
+    <span class="tag tag-play">景點</span>
+    <span class="tag tag-hot">熱門</span>
+    <div class="card-title">🦒 九九峰動物樂園</div>
+    <div class="card-desc">睿希主場！週日人多建議線上先訂票</div>
+    <div class="info-row">
+      <span class="label">地址</span>
+      <span class="value">南投縣草屯鎮坪頂里富頂路一段726巷99號</span>
+    </div>
+    <div class="info-row">
+      <span class="label">電話</span>
+      <span class="value">049-2565107</span>
+    </div>
+    <div class="info-row">
+      <span class="label">營業</span>
+      <span class="value">09:00 - 18:00</span>
+    </div>
+    <div class="info-row">
+      <span class="label">停留</span>
+      <span class="value">約 4 小時（含午餐）</span>
+    </div>
+    <div class="btn-row">
+      <a href="https://www.google.com/maps/dir/?api=1&destination=九九峰動物樂園&destination_place_id=ChIJz870IYwxaTQRMbMQewS3pfg" class="btn btn-map">🗺️ 導航</a>
+      <a href="tel:+886492565107" class="btn btn-phone">📞 撥打</a>
+      <a href="https://jojozoopark.com.tw/" class="btn btn-book">🎫 訂票</a>
+    </div>
+    <div class="warn">園區地形高低起伏大，丈母娘走路要小心。腹地不算大，4 小時逛得完</div>
+  </div>
+
+  <!-- 12:00 午餐 -->
+  <div class="card">
+    <span class="card-time">12:00</span>
+    <span class="tag tag-eat">午餐</span>
+    <div class="card-title">🍜 園區內午餐</div>
+    <div class="card-desc">入口建築3樓有美食街，多家選擇約 100元/餐</div>
+    <div class="info-row">
+      <span class="label">推薦</span>
+      <span class="value">麵麵風味館（九九峰園區店）</span>
+    </div>
+    <div class="tip">園區美食街選擇多、價格 OK，不用特地外出</div>
+  </div>
+
+  <!-- 14:30 離開 -->
+  <div class="card">
+    <span class="card-time">14:30</span>
+    <span class="tag tag-move">移動</span>
+    <div class="card-title">🚗 前往雲品溫泉酒店</div>
+    <div class="card-desc">九九峰 → 雲品約 40-50 分鐘</div>
+    <div class="warn">15:30 有手作課程，不要拖太晚離開九九峰！</div>
+    <div class="btn-row">
+      <a href="https://www.google.com/maps/dir/?api=1&origin=九九峰動物樂園&destination=雲品溫泉酒店日月潭&destination_place_id=ChIJX1-vy2vWaDQRduURwkKKl7I" class="btn btn-map">🗺️ 路線</a>
+    </div>
+  </div>
+
+  <!-- 15:00 Check-in -->
+  <div class="card highlight">
+    <span class="card-time highlight">15:00</span>
+    <span class="tag tag-stay">入住</span>
+    <div class="card-title">🏨 雲品溫泉酒店 Check-in</div>
+    <div class="info-row">
+      <span class="label">地址</span>
+      <span class="value">南投縣魚池鄉水社村中正路23號</span>
+    </div>
+    <div class="info-row">
+      <span class="label">電話</span>
+      <span class="value">049-2856788</span>
+    </div>
+    <div class="btn-row">
+      <a href="https://www.google.com/maps/dir/?api=1&destination=雲品溫泉酒店日月潭&destination_place_id=ChIJX1-vy2vWaDQRduURwkKKl7I" class="btn btn-map">🗺️ 導航</a>
+      <a href="tel:+886492856788" class="btn btn-phone">📞 撥打</a>
+    </div>
+    <div class="tip">快速放行李就走，手作課程準時</div>
+  </div>
+
+  <!-- 15:30 手作 -->
+  <div class="card">
+    <span class="card-time">15:30</span>
+    <span class="tag tag-play">活動</span>
+    <div class="card-title">🎨 手作課程</div>
+    <div class="card-desc">雲品酒店內預約之手作課程</div>
+    <div class="warn">記得跟櫃台確認課程地點、是否需要先報到</div>
+  </div>
+
+  <!-- 17:00 Buffet -->
+  <div class="card highlight">
+    <span class="card-time highlight">17:00</span>
+    <span class="tag tag-eat">晚餐</span>
+    <span class="tag tag-birthday">🎂 生日</span>
+    <div class="card-title">🍴 雲品 Buffet（第一梯次）</div>
+    <div class="card-desc">大姨夫妻 16:30 前抵達會合</div>
+    <div class="info-row">
+      <span class="label">時段</span>
+      <span class="value">17:00 - 19:00</span>
+    </div>
+    <div class="info-row">
+      <span class="label">備註</span>
+      <span class="value">已預訂並備註睿希生日</span>
+    </div>
+    <div class="tip">選 17:00 第一梯次邏輯：吃完後完整時間玩設施</div>
+  </div>
+
+  <!-- 18:30 切蛋糕 -->
+  <div class="card highlight">
+    <span class="card-time highlight">18:30</span>
+    <span class="tag tag-birthday">🎂 生日</span>
+    <div class="card-title">🎂 回房切蛋糕 · 睿希慶生</div>
+    <div class="card-desc">蛋糕已跟雲品預訂，全家溫馨時刻</div>
+    <div class="info-row">
+      <span class="label">道具</span>
+      <span class="value">蠟燭、高帽、佈置（自備）</span>
+    </div>
+    <div class="warn">記得跟櫃台確認蛋糕送達時間（建議 18:30 送到房間）</div>
+  </div>
+
+  <!-- 19:30 玩水 + 風呂 -->
+  <div class="card">
+    <span class="card-time">19:30</span>
+    <span class="tag tag-play">設施</span>
+    <div class="card-title">🏊 親水主題館 + ♨️ 風呂</div>
+    <div class="card-desc">分兩組進行</div>
+    <div class="info-row">
+      <span class="label">
+        <span class="group-tag group-1">A組</span>
+      </span>
+      <span class="value">爸 + 姨夫 + 睿希 → 親水館</span>
+    </div>
+    <div class="info-row">
+      <span class="label">
+        <span class="group-tag group-2">B組</span>
+      </span>
+      <span class="value">嘉盈 + 丈母娘 + 大姨 → 風呂（女湯）</span>
+    </div>
+    <div class="info-row">
+      <span class="label">交流</span>
+      <span class="value">B組可進來玩 30 分鐘水再回去泡湯</span>
+    </div>
+    <div class="warn">風呂男女分區！睿希年齡能否進女湯，先問櫃台</div>
+    <div class="tip">玩到 22:00-22:30 收尾，回房睡覺</div>
+  </div>
+
+  <!-- ====== Day 2 ====== -->
+  <div class="day-divider">
+    <div class="day-line"></div>
+    <div class="day-label">DAY 2 · 6/1 一</div>
+    <div class="day-line"></div>
+  </div>
+
+  <!-- 早餐 -->
+  <div class="card">
+    <span class="card-time">08:30</span>
+    <span class="tag tag-eat">早餐</span>
+    <div class="card-title">☕ 雲品早餐</div>
+    <div class="card-desc">悠閒吃早餐、不趕時間</div>
+    <div class="tip">雲品早餐評價很高，慢慢享受</div>
+  </div>
+
+  <!-- 飯店設施 -->
+  <div class="card">
+    <span class="card-time">09:30</span>
+    <span class="tag tag-play">設施</span>
+    <div class="card-title">🎮 雲品內陸地設施</div>
+    <div class="card-desc">不玩水！直接乾爽享受飯店</div>
+    <div class="info-row">
+      <span class="label">選項</span>
+      <span class="value">兒童俱樂部、撞球室、桌球、棋藝室</span>
+    </div>
+    <div class="info-row">
+      <span class="label">戶外</span>
+      <span class="value">飯店草坪散步、拍照</span>
+    </div>
+    <div class="tip">先跟櫃台問各設施開放時間</div>
+  </div>
+
+  <!-- 退房 -->
+  <div class="card">
+    <span class="card-time">11:00</span>
+    <span class="tag tag-move">退房</span>
+    <div class="card-title">🧳 整理行李 + 退房</div>
+    <div class="warn">退房前在魚池鄉加滿油！回程加油站較少</div>
+  </div>
+
+  <!-- 纜車 -->
+  <div class="card highlight">
+    <span class="card-time highlight">11:30</span>
+    <span class="tag tag-play">景點</span>
+    <span class="tag tag-hot">必玩</span>
+    <div class="card-title">🚠 日月潭纜車</div>
+    <div class="card-desc">伊達邵端搭乘，往九族端折返不下車</div>
+    <div class="info-row">
+      <span class="label">地址</span>
+      <span class="value">南投縣魚池鄉中正路102號</span>
+    </div>
+    <div class="info-row">
+      <span class="label">時段</span>
+      <span class="value">10:30 - 16:00（平日）</span>
+    </div>
+    <div class="info-row">
+      <span class="label">時長</span>
+      <span class="value">單程約 7 分鐘，含拍照約 1 小時</span>
+    </div>
+    <div class="btn-row">
+      <a href="https://www.google.com/maps/dir/?api=1&destination=日月潭纜車伊達邵站&destination_place_id=ChIJWWFEwXjWaDQRNSqytAMNbtQ" class="btn btn-map">🗺️ 導航</a>
+      <a href="https://www.ropeway.com.tw/" class="btn btn-book">🎫 購票</a>
+    </div>
+    <div class="tip">週一遊客少，現場買票也 OK</div>
+  </div>
+
+  <!-- 午餐 -->
+  <div class="card">
+    <span class="card-time">13:00</span>
+    <span class="tag tag-eat">午餐</span>
+    <div class="card-title">🍴 伊達邵碼頭午餐</div>
+    <div class="card-desc">推薦兩家在地原住民料理</div>
+
+    <div class="restaurant-block">
+      <div class="r-name">🥇 麓司岸飯坊（人氣店）</div>
+      <div class="r-meta">⭐ 4.7 · 5600+ 評論 · 原住民風味</div>
+      <div class="r-addr">📍 文化街108-2號 · ☎ 049-2850451</div>
+      <div class="btn-row">
+        <a href="https://www.google.com/maps/dir/?api=1&destination=麓司岸飯坊&destination_place_id=ChIJ7V1X1tnVaDQRZItQhOYGgGA" class="btn btn-map">🗺️</a>
+        <a href="tel:+886492850451" class="btn btn-phone">📞</a>
+      </div>
+    </div>
+
+    <div class="restaurant-block">
+      <div class="r-name">🥈 蒸開心家常菜</div>
+      <div class="r-meta">⭐ 4.8 · 家常菜 · 份量大</div>
+      <div class="r-addr">📍 文化街105號 · ☎ 0921-353543</div>
+      <div class="btn-row">
+        <a href="https://www.google.com/maps/dir/?api=1&destination=蒸開心家常菜日月潭" class="btn btn-map">🗺️</a>
+        <a href="tel:+886921353543" class="btn btn-phone">📞</a>
+      </div>
+    </div>
+
+    <div class="warn">蒸開心週一二三公休！6/1 週一不能去，請選麓司岸</div>
+  </div>
+
+  <!-- 伊達邵老街 -->
+  <div class="card">
+    <span class="card-time">14:30</span>
+    <span class="tag tag-buy">逛街</span>
+    <div class="card-title">🛍️ 伊達邵老街</div>
+    <div class="card-desc">日月潭必逛！特色小吃 + 紀念品</div>
+    <div class="info-row">
+      <span class="label">必吃</span>
+      <span class="value">曾記麻糬、阿婆茶葉蛋、紅茶冰淇淋</span>
+    </div>
+    <div class="info-row">
+      <span class="label">必買</span>
+      <span class="value">魚池紅茶、香菇、原住民工藝品</span>
+    </div>
+    <div class="btn-row">
+      <a href="https://www.google.com/maps/dir/?api=1&destination=伊達邵老街&destination_place_id=ChIJq6qqqt7VaDQRQX9e-_t2NYg" class="btn btn-map">🗺️ 導航</a>
+    </div>
+  </div>
+
+  <!-- 文武廟 -->
+  <div class="card">
+    <span class="card-time">15:00</span>
+    <span class="tag tag-play">景點</span>
+    <div class="card-title">⛩️ 文武廟（順路）</div>
+    <div class="card-desc">日月潭環湖必拍景點，山景湖景一覽</div>
+    <div class="info-row">
+      <span class="label">地址</span>
+      <span class="value">水社村中正路63號</span>
+    </div>
+    <div class="info-row">
+      <span class="label">建議</span>
+      <span class="value">停留 30-60 分鐘即可</span>
+    </div>
+    <div class="btn-row">
+      <a href="https://www.google.com/maps/dir/?api=1&destination=日月潭文武廟&destination_place_id=ChIJK1j04mjWaDQR8IBhedScH_0" class="btn btn-map">🗺️ 導航</a>
+    </div>
+    <div class="tip">若時間趕可跳過，直接回高雄</div>
+  </div>
+
+  <!-- 回程 -->
+  <div class="card highlight">
+    <span class="card-time highlight">15:30</span>
+    <span class="tag tag-move">回程</span>
+    <div class="card-title">🚗 啟程回高雄</div>
+    <div class="card-desc">兩台車分頭，姨夫家北上、你們南下</div>
+    <div class="info-row">
+      <span class="label">路線</span>
+      <span class="value">日月潭 → 國6 → 國3 南下</span>
+    </div>
+    <div class="info-row">
+      <span class="label">時間</span>
+      <span class="value">約 3 小時，預估 18:30 到家</span>
+    </div>
+    <div class="warn">週一傍晚 18:00-19:00 高雄市區會塞，提早出發較順</div>
+  </div>
+</div>
+
+<!-- =============== 電話 =============== -->
+<div class="panel" id="phone">
+  <div class="section-title">🏨 飯店與景點</div>
+
+  <div class="phone-item">
+    <div class="left">
+      <div class="name">雲品溫泉酒店</div>
+      <div class="role">入住、蛋糕、手作課程</div>
+    </div>
+    <a href="tel:+886492856788" class="phone-btn">📞 撥打</a>
+  </div>
+
+  <div class="phone-item">
+    <div class="left">
+      <div class="name">九九峰動物樂園</div>
+      <div class="role">門票、開放時間</div>
+    </div>
+    <a href="tel:+886492565107" class="phone-btn">📞 撥打</a>
+  </div>
+
+  <div class="section-title">🍴 餐廳</div>
+
+  <div class="phone-item">
+    <div class="left">
+      <div class="name">麓司岸飯坊</div>
+      <div class="role">原住民料理 · 伊達邵</div>
+    </div>
+    <a href="tel:+886492850451" class="phone-btn">📞 撥打</a>
+  </div>
+
+  <div class="phone-item">
+    <div class="left">
+      <div class="name">蒸開心家常菜</div>
+      <div class="role">家常菜（週一二三公休）</div>
+    </div>
+    <a href="tel:+886921353543" class="phone-btn">📞 撥打</a>
+  </div>
+
+  <div class="phone-item">
+    <div class="left">
+      <div class="name">麓邵·邵族無菜單</div>
+      <div class="role">無菜單創意料理（週三休）</div>
+    </div>
+    <a href="tel:+886492850585" class="phone-btn">📞 撥打</a>
+  </div>
+
+  <div class="section-title">🚨 緊急聯絡</div>
+
+  <div class="phone-item">
+    <div class="left">
+      <div class="name">日月潭遊客中心</div>
+      <div class="role">旅遊諮詢</div>
+    </div>
+    <a href="tel:+886492855668" class="phone-btn">📞 撥打</a>
+  </div>
+
+  <div class="phone-item">
+    <div class="left">
+      <div class="name">交通部公路總局</div>
+      <div class="role">路況查詢</div>
+    </div>
+    <a href="tel:1968" class="phone-btn">📞 1968</a>
+  </div>
+
+  <div class="phone-item">
+    <div class="left">
+      <div class="name">緊急救援</div>
+      <div class="role">警察 / 消防</div>
+    </div>
+    <a href="tel:110" class="phone-btn">110/119</a>
+  </div>
+</div>
+
+<!-- =============== 必訂 =============== -->
+<div class="panel" id="book">
+  <div class="section-title">📋 出發前必訂清單</div>
+
+  <div class="check-item" onclick="toggleCheck(this)">
+    <div class="check-box">✓</div>
+    <div class="check-text">
+      <strong>九九峰動物樂園線上購票</strong>
+      <span class="check-priority pri-high">高</span>
+      <div style="font-size:11px; color:var(--ink-soft); margin-top:2px;">週日人多現場排隊浪費時間</div>
+    </div>
+  </div>
+
+  <div class="check-item" onclick="toggleCheck(this)">
+    <div class="check-box">✓</div>
+    <div class="check-text">
+      <strong>雲品 Buffet 5/31 17:00 第一梯次</strong>
+      <span class="check-priority pri-high">高</span>
+      <div style="font-size:11px; color:var(--ink-soft); margin-top:2px;">已備註睿希生日</div>
+    </div>
+  </div>
+
+  <div class="check-item" onclick="toggleCheck(this)">
+    <div class="check-box">✓</div>
+    <div class="check-text">
+      <strong>確認蛋糕 18:30 送達房間</strong>
+      <span class="check-priority pri-high">高</span>
+      <div style="font-size:11px; color:var(--ink-soft); margin-top:2px;">出發前再跟雲品確認一次</div>
+    </div>
+  </div>
+
+  <div class="check-item" onclick="toggleCheck(this)">
+    <div class="check-box">✓</div>
+    <div class="check-text">
+      <strong>確認手作課程細節</strong>
+      <span class="check-priority pri-mid">中</span>
+      <div style="font-size:11px; color:var(--ink-soft); margin-top:2px;">地點、報到方式、課程內容</div>
+    </div>
+  </div>
+
+  <div class="check-item" onclick="toggleCheck(this)">
+    <div class="check-box">✓</div>
+    <div class="check-text">
+      <strong>問雲品風呂男女分區規則</strong>
+      <span class="check-priority pri-mid">中</span>
+      <div style="font-size:11px; color:var(--ink-soft); margin-top:2px;">睿希年齡是否能進女湯</div>
+    </div>
+  </div>
+
+  <div class="check-item" onclick="toggleCheck(this)">
+    <div class="check-box">✓</div>
+    <div class="check-text">
+      <strong>確認雲品 6/1 早上設施開放時間</strong>
+      <span class="check-priority pri-mid">中</span>
+      <div style="font-size:11px; color:var(--ink-soft); margin-top:2px;">兒童俱樂部、撞球、桌球等</div>
+    </div>
+  </div>
+
+  <div class="check-item" onclick="toggleCheck(this)">
+    <div class="check-box">✓</div>
+    <div class="check-text">
+      <strong>日月潭纜車線上購票（可選）</strong>
+      <span class="check-priority pri-low">低</span>
+      <div style="font-size:11px; color:var(--ink-soft); margin-top:2px;">週一遊客少，現場買也 OK</div>
+    </div>
+  </div>
+
+  <div class="check-item" onclick="toggleCheck(this)">
+    <div class="check-box">✓</div>
+    <div class="check-text">
+      <strong>跟大姨/姨夫對齊抵達時間</strong>
+      <span class="check-priority pri-high">高</span>
+      <div style="font-size:11px; color:var(--ink-soft); margin-top:2px;">建議 16:30 前到雲品會合</div>
+    </div>
+  </div>
+
+  <div class="section-title">🎁 隨身物品 Checklist</div>
+
+  <div class="check-item" onclick="toggleCheck(this)">
+    <div class="check-box">✓</div>
+    <div class="check-text"><strong>生日蠟燭 + 打火機</strong></div>
+  </div>
+
+  <div class="check-item" onclick="toggleCheck(this)">
+    <div class="check-box">✓</div>
+    <div class="check-text"><strong>生日高帽 / 佈置道具</strong></div>
+  </div>
+
+  <div class="check-item" onclick="toggleCheck(this)">
+    <div class="check-box">✓</div>
+    <div class="check-text">
+      <strong>泳裝 + 泳帽（全家）</strong>
+      <div style="font-size:11px; color:var(--ink-soft);">雲品親水館需戴泳帽</div>
+    </div>
+  </div>
+
+  <div class="check-item" onclick="toggleCheck(this)">
+    <div class="check-box">✓</div>
+    <div class="check-text"><strong>防曬乳 + 帽子</strong></div>
+  </div>
+
+  <div class="check-item" onclick="toggleCheck(this)">
+    <div class="check-box">✓</div>
+    <div class="check-text"><strong>常備藥（暈車、感冒）</strong></div>
+  </div>
+
+  <div class="check-item" onclick="toggleCheck(this)">
+    <div class="check-box">✓</div>
+    <div class="check-text"><strong>充電器 / 行動電源</strong></div>
+  </div>
+
+  <div class="check-item" onclick="toggleCheck(this)">
+    <div class="check-box">✓</div>
+    <div class="check-text"><strong>身分證 / 健保卡</strong></div>
+  </div>
+
+  <div class="check-item" onclick="toggleCheck(this)">
+    <div class="check-box">✓</div>
+    <div class="check-text"><strong>睿希換洗衣物（玩水後濕掉）</strong></div>
+  </div>
+</div>
+
+<!-- =============== 提醒 =============== -->
+<div class="panel" id="tips">
+  <div class="section-title">⚠️ 行前重要提醒</div>
+
+  <div class="card">
+    <div class="card-title">⛽ 加油規劃</div>
+    <div class="card-desc">魚池鄉加油站少且非24小時</div>
+    <div class="info-row">
+      <span class="label">出發前</span>
+      <span class="value">大寮家附近加滿（國3南下到草屯）</span>
+    </div>
+    <div class="info-row">
+      <span class="label">回程前</span>
+      <span class="value">6/1 退房前在魚池或埔里加滿</span>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">🚗 開車注意</div>
+    <div class="info-row">
+      <span class="label">國6</span>
+      <span class="value">山區彎多，注意速限與測速</span>
+    </div>
+    <div class="info-row">
+      <span class="label">日月潭</span>
+      <span class="value">環湖公路單線道，注意對向車</span>
+    </div>
+    <div class="info-row">
+      <span class="label">回程</span>
+      <span class="value">名間-竹山-斗六段易塞，避開傍晚</span>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">👶 睿希照顧</div>
+    <div class="info-row">
+      <span class="label">玩水</span>
+      <span class="value">爸 + 姨夫 全程陪同，不可離開視線</span>
+    </div>
+    <div class="info-row">
+      <span class="label">泡湯</span>
+      <span class="value">先問櫃台幼兒可否進湯，避免過熱</span>
+    </div>
+    <div class="info-row">
+      <span class="label">過敏</span>
+      <span class="value">原住民料理多用山產，注意過敏原</span>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">👵 長輩照顧</div>
+    <div class="info-row">
+      <span class="label">九九峰</span>
+      <span class="value">園區地形高低起伏，可租電動車</span>
+    </div>
+    <div class="info-row">
+      <span class="label">手作</span>
+      <span class="value">15:30 嘉盈陪睿希，丈母娘可先去風呂或休息</span>
+    </div>
+    <div class="info-row">
+      <span class="label">早起</span>
+      <span class="value">6/1 不安排早起活動，讓丈母娘睡飽</span>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">🚙 兩車協調</div>
+    <div class="info-row">
+      <span class="label">你們車</span>
+      <span class="value">5/31 08:00 大寮出發</span>
+    </div>
+    <div class="info-row">
+      <span class="label">姨夫車</span>
+      <span class="value">5/31 從台北出發，建議 12:30 前出發</span>
+    </div>
+    <div class="info-row">
+      <span class="label">會合</span>
+      <span class="value">雲品 5/31 16:30 前</span>
+    </div>
+    <div class="info-row">
+      <span class="label">分頭</span>
+      <span class="value">6/1 文武廟 or 15:30 雲品</span>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">💰 費用分擔</div>
+    <div class="card-desc">建議先用 LINE 群組記錄，回程再算</div>
+    <div class="info-row">
+      <span class="label">飯店</span>
+      <span class="value">依房間數平分</span>
+    </div>
+    <div class="info-row">
+      <span class="label">餐廳</span>
+      <span class="value">每次餐廳一人結，最後攤平</span>
+    </div>
+    <div class="info-row">
+      <span class="label">景點</span>
+      <span class="value">門票各買各的</span>
+    </div>
+  </div>
+</div>
+
+</div>
+
+<script>
+  // Tab 切換
+  const tabs = document.querySelectorAll('.tab');
+  const panels = document.querySelectorAll('.panel');
+  tabs.forEach(tab => {
+    tab.addEventListener('click', () => {
+      tabs.forEach(t => t.classList.remove('active'));
+      panels.forEach(p => p.classList.remove('active'));
+      tab.classList.add('active');
+      document.getElementById(tab.dataset.tab).classList.add('active');
+      window.scrollTo({top: 0, behavior: 'smooth'});
+    });
+  });
+
+  // Checklist 切換
+  function toggleCheck(el) {
+    el.classList.toggle('done');
+  }
+
+  // 倒數計時
+  function updateCountdown() {
+    const target = new Date('2026-05-31T08:00:00+08:00');
+    const now = new Date();
+    const diff = target - now;
+    const el = document.getElementById('countdown');
+
+    if (diff < 0) {
+      const day1End = new Date('2026-06-01T19:00:00+08:00');
+      if (now < day1End) {
+        el.textContent = '🌿 旅行進行中';
+      } else {
+        el.textContent = '✨ 旅行回憶';
+      }
+      return;
+    }
+
+    const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+    const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+    el.textContent = `⏰ 距離出發：${days} 天 ${hours} 小時`;
+  }
+  updateCountdown();
+  setInterval(updateCountdown, 60000);
+</script>
+
+</body>
+</html>
